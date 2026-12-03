@@ -1,0 +1,33 @@
+{
+  "name": "ml5_mnist_pca32",
+  "date": "2026-11-26T17:13:22.906461+00:00",
+  "seed": 42,
+  "dataset": "mnist_pca32",
+  "settings": {
+    "n_features": 784,
+    "n_components": 32,
+    "batch_size": 2500,
+    "engine": "engine_projection_b2500.tflite",
+    "tolerance_atol": 0.0001,
+    "tolerance_rtol": 0.0001
+  },
+  "explained_variance": 39.21867752075195,
+  "explained_variance_ratio": 0.7436434030532837,
+  "test_reconstruction_mse": 0.016826771040169896,
+  "engine_max_projection_error": 1.0751252631280295e-05,
+  "engine_max_reconstruction_error": 1.29922592728704e-06,
+  "engine_parity_pass": true,
+  "golden_samples": 20,
+  "training_metadata": {
+    "name": "ml5_mnist_pca32",
+    "train_mse": 0.017244426533579826,
+    "test_mse": 0.016826771199703217,
+    "train_samples": 55000,
+    "test_samples": 10000,
+    "n_features": 784,
+    "n_components": 32,
+    "standardized": false,
+    "preprocessing": "center_only; pixel_normalization=divide_by_255",
+    "seed": 42
+  }
+}

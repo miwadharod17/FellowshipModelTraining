@@ -1,92 +1,228 @@
-"""Shared datasets. Every function returns identical data on every call."""
 from pathlib import Path
+
 import numpy as np
-from sklearn.datasets import make_moons, load_wine
+from sklearn.datasets import (
+    load_breast_cancer,
+    load_digits,
+    load_wine,
+    make_moons,
+)
 from sklearn.model_selection import train_test_split
-from common.seed import SEED
-
-ROOT = Path(__file__).resolve().parent.parent
-SPLIT_DIR = ROOT / 'data' / 'splits'
-SHAPE_CLASSES = ['circle', 'square', 'triangle']  # agree with developers
 
 
-def _tabular_split(name, X, y):
-    """One stratified 70/30 split, made once, saved to data/splits/name.npz,
-    then always loaded from the file. Never split again."""
-    path = SPLIT_DIR / f'{name}.npz'
-    if path.exists():
-        d = np.load(path)
-        return d['X_train'], d['X_test'], d['y_train'], d['y_test']
-    X_tr, X_te, y_tr, y_te = train_test_split(
-        X, y, test_size=0.30, stratify=y, random_state=SEED)
-    SPLIT_DIR.mkdir(parents=True, exist_ok=True)
-    np.savez(path, X_train=X_tr, X_test=X_te, y_train=y_tr, y_test=y_te)
-    return X_tr, X_te, y_tr, y_te
+# --------------------------------------------------
+# Configuration
+# --------------------------------------------------
 
+SEED = 42
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SPLITS_DIR = PROJECT_ROOT / "data" / "splits"
+
+
+def set_seed(seed=SEED):
+    """Set random seeds used by the project."""
+    np.random.seed(seed)
+
+    try:
+        import tensorflow as tf
+        tf.random.set_seed(seed)
+    except ImportError:
+        pass
+
+
+# --------------------------------------------------
+# Dataset loaders
+# Each function returns (X, y).
+# No automatic feature scaling is performed.
+# --------------------------------------------------
 
 def moons_main():
-    """300 two-moons points, noise 0.25. Returns X_train, X_test, y_train, y_test."""
-    X, y = make_moons(n_samples=300, noise=0.25, random_state=SEED)
-    return _tabular_split('moons_main', X, y)
+    """
+    Two-moons dataset:
+    300 samples, noise = 0.25.
+    """
+    X, y = make_moons(
+        n_samples=300,
+        noise=0.25,
+        random_state=SEED,
+    )
+
+    return X.astype(np.float32), y.astype(np.int64)
 
 
 def wine():
-    """Wine data. Returns X_train, X_test, y_train, y_test."""
-    d = load_wine()
-    return _tabular_split('wine', d.data, d.target)
+    """UCI Wine dataset provided by scikit-learn."""
+    dataset = load_wine()
+
+    return (
+        dataset.data.astype(np.float32),
+        dataset.target.astype(np.int64),
+    )
+
+
+def digits8():
+    """Scikit-learn 8x8 handwritten digits dataset."""
+    dataset = load_digits()
+
+    X = dataset.images.reshape(len(dataset.images), -1)
+
+    return (
+        X.astype(np.float32),
+        dataset.target.astype(np.int64),
+    )
+
+
+def breast_cancer():
+    """
+    Breast Cancer dataset using only the 10 mean features.
+    """
+    dataset = load_breast_cancer()
+
+    selected = [
+        i for i, name in enumerate(dataset.feature_names)
+        if name.startswith("mean ")
+    ]
+
+    X = dataset.data[:, selected]
+
+    return (
+        X.astype(np.float32),
+        dataset.target.astype(np.int64),
+    )
 
 
 def mnist():
-    """Standard split: 55,000 train / 5,000 val / 10,000 test.
-    Images are float32, scaled 0-1, shape (N, 28, 28). Flatten in your script."""
-    import tensorflow as tf
-    (x, y), (x_te, y_te) = tf.keras.datasets.mnist.load_data()
-    x = x.astype('float32') / 255.0
-    x_te = x_te.astype('float32') / 255.0
-    return ((x[:55000], y[:55000]),
-            (x[55000:], y[55000:]),
-            (x_te, y_te))
+    """
+    MNIST dataset.
+
+    Returns raw uint8 images:
+    X_train: 60,000 images
+    X_test: 10,000 images
+
+    The standard 55k/5k/10k split is created separately.
+    """
+    from tensorflow.keras.datasets import mnist as keras_mnist
+
+    (X_train, y_train), (X_test, y_test) = (
+        keras_mnist.load_data()
+    )
+
+    X = np.concatenate([X_train, X_test], axis=0)
+    y = np.concatenate([y_train, y_test], axis=0)
+
+    return X, y.astype(np.int64)
 
 
-def fashion_mnist():
-    """Test images only, for the DL-5 anomaly demo. Never for training."""
-    import tensorflow as tf
-    (_, _), (x_te, y_te) = tf.keras.datasets.fashion_mnist.load_data()
-    return x_te.astype('float32') / 255.0, y_te
+# --------------------------------------------------
+# Reusable train/test split
+# --------------------------------------------------
+
+def get_split_indices(
+    dataset_name,
+    X,
+    y,
+    test_size=0.30,
+    seed=SEED,
+):
+    """
+    Create a stratified split once and save its indices.
+
+    Future calls load the same indices rather than
+    generating a new split.
+    """
+    SPLITS_DIR.mkdir(parents=True, exist_ok=True)
+
+    split_path = SPLITS_DIR / f"{dataset_name}_indices.npz"
+
+    X = np.asarray(X)
+    y = np.asarray(y)
+
+    if len(X) != len(y):
+        raise ValueError("X and y must have equal lengths.")
+
+    if split_path.exists():
+        with np.load(split_path) as saved:
+            train_idx = saved["train_idx"].copy()
+            test_idx = saved["test_idx"].copy()
+            saved_n = int(saved["n_samples"])
+
+        if saved_n != len(X):
+            raise ValueError(
+                f"Saved split for {dataset_name} has "
+                f"{saved_n} samples, but current dataset "
+                f"has {len(X)} samples."
+            )
+
+        if (
+            np.any(train_idx < 0)
+            or np.any(test_idx < 0)
+            or np.any(train_idx >= len(X))
+            or np.any(test_idx >= len(X))
+        ):
+            raise ValueError("Saved split contains invalid indices.")
+
+        return train_idx, test_idx
+
+    indices = np.arange(len(X))
+
+    train_idx, test_idx = train_test_split(
+        indices,
+        test_size=test_size,
+        random_state=seed,
+        stratify=y,
+    )
+
+    np.savez_compressed(
+        split_path,
+        train_idx=train_idx,
+        test_idx=test_idx,
+        n_samples=len(X),
+        seed=seed,
+        test_size=test_size,
+    )
+
+    return train_idx, test_idx
 
 
-def shapes(n, seed=SEED):
-    """n generated 28x28 shape images (float32, 0-1) and int labels.
-    Classes follow SHAPE_CLASSES. Use shapes(6000) to train, shapes(500, seed=7) to test."""
-    from PIL import Image, ImageDraw
-    rng = np.random.RandomState(seed)
-    labels = rng.permutation(np.arange(n) % len(SHAPE_CLASSES))
-    X = np.zeros((n, 28, 28), dtype=np.float32)
-    for i in range(n):
-        img = Image.new('L', (28, 28), 0)
-        d = ImageDraw.Draw(img)
-        r = rng.uniform(6, 10)
-        cx = rng.uniform(r + 1, 27 - r)
-        cy = rng.uniform(r + 1, 27 - r)
-        c = labels[i]
-        if c == 0:
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
-        else:
-            sides = 4 if c == 1 else 3
-            rot = rng.uniform(0, 2 * np.pi)
-            pts = [(cx + r * np.cos(rot + 2 * np.pi * k / sides),
-                    cy + r * np.sin(rot + 2 * np.pi * k / sides))
-                   for k in range(sides)]
-            d.polygon(pts, fill=255)
-        X[i] = np.asarray(img, dtype=np.float32) / 255.0
-    return X, labels.astype(np.int64)
+def load_train_test_split(dataset_name, X, y):
+    """
+    Return X_train, X_test, y_train, y_test
+    using the persistent split.
+    """
+    train_idx, test_idx = get_split_indices(
+        dataset_name,
+        X,
+        y,
+    )
+
+    return (
+        X[train_idx],
+        X[test_idx],
+        y[train_idx],
+        y[test_idx],
+    )
 
 
-def make_all_splits():
-    for fn in (moons_main, wine):
-        X_tr, X_te, _, _ = fn()
-        print(fn.__name__, 'train', X_tr.shape, 'test', X_te.shape)
+# --------------------------------------------------
+# MNIST standard split
+# --------------------------------------------------
 
+def mnist_standard_split():
+    """
+    Standard MNIST split:
+    55,000 train / 5,000 validation / 10,000 test.
 
-if __name__ == '__main__':
-    make_all_splits()
+    Images remain uint8; normalize in the experiment
+    that explicitly requires scaling.
+    """
+    X, y = mnist()
+
+    return (
+        X[:55000],
+        y[:55000],
+        X[55000:60000],
+        y[55000:60000],
+        X[60000:],
+        y[60000:],
+    )

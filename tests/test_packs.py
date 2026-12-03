@@ -1,22 +1,55 @@
-import os
-import tempfile
+
 import numpy as np
+
 from common.packs import write_pack, read_pack
 
 
-def test_roundtrip():
-    arrays = {'a': np.random.RandomState(42).rand(3, 4), 'b': np.arange(5)}
-    with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, 'x')
-        write_pack(p, arrays, {'k': 1})
-        out, meta = read_pack(p)
-    assert meta == {'k': 1}
-    for k in arrays:
-        expected = np.asarray(arrays[k], dtype='<f4')
-        assert out[k].shape == expected.shape
-        assert np.array_equal(out[k], expected)
+# Sample arrays resembling a Decision Tree pack
+arrays = {
+    "feature": np.array([0, 1, -2], dtype=np.int32),
+    "threshold": np.array([0.5, 1.2, 0.0]),
+    "left": np.array([1, -1, -1], dtype=np.int32),
+    "right": np.array([2, -1, -1], dtype=np.int32),
+    "class_distribution": np.array([
+        [10, 10],
+        [8, 2],
+        [2, 8],
+    ]),
+}
 
+meta = {
+    "experiment": "ml1",
+    "dataset": "moons_main",
+    "criterion": "gini",
+    "max_depth": 12,
+    "seed": 42,
+}
 
-if __name__ == '__main__':
-    test_roundtrip()
-    print('PASS')
+# Write pack
+write_pack(
+    "out/packs/test_tree_pack",
+    arrays,
+    meta,
+)
+
+# Read pack
+loaded_arrays, loaded_meta = read_pack(
+    "out/packs/test_tree_pack"
+)
+
+# Validate
+for name, original in arrays.items():
+    expected = np.asarray(original, dtype=np.float32)
+
+    assert np.array_equal(
+        loaded_arrays[name],
+        expected,
+    ), f"Mismatch in array: {name}"
+
+    assert loaded_arrays[name].dtype == np.float32
+
+assert loaded_meta == meta
+
+print("Pack write/read test passed!")
+print("Arrays:", list(loaded_arrays.keys()))
+print("Metadata:", loaded_meta)

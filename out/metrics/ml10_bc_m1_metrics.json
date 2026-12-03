@@ -1,0 +1,128 @@
+{
+  "name": "ml10_bc_m1",
+  "date": "2026-11-26T17:23:30.056543+00:00",
+  "seed": 42,
+  "dataset": "breast_cancer",
+  "settings": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 1,
+    "criterion": "gini",
+    "bootstrap": true,
+    "oob_score": true
+  },
+  "train_accuracy": 1.0,
+  "test_accuracy": 0.9415204678362573,
+  "sklearn_oob_score": 0.9296482412060302,
+  "oob_error_vs_trees": [
+    {
+      "n_trees": 1,
+      "oob_error": 0.06711409395973154,
+      "oob_accuracy": 0.9328859060402684,
+      "coverage": 0.3743718592964824,
+      "covered_samples": 149
+    },
+    {
+      "n_trees": 5,
+      "oob_error": 0.09264305177111716,
+      "oob_accuracy": 0.9073569482288828,
+      "coverage": 0.9221105527638191,
+      "covered_samples": 367
+    },
+    {
+      "n_trees": 10,
+      "oob_error": 0.07537688442211055,
+      "oob_accuracy": 0.9246231155778895,
+      "coverage": 1.0,
+      "covered_samples": 398
+    },
+    {
+      "n_trees": 20,
+      "oob_error": 0.05778894472361809,
+      "oob_accuracy": 0.9422110552763819,
+      "coverage": 1.0,
+      "covered_samples": 398
+    },
+    {
+      "n_trees": 50,
+      "oob_error": 0.07537688442211055,
+      "oob_accuracy": 0.9246231155778895,
+      "coverage": 1.0,
+      "covered_samples": 398
+    },
+    {
+      "n_trees": 100,
+      "oob_error": 0.07537688442211055,
+      "oob_accuracy": 0.9246231155778895,
+      "coverage": 1.0,
+      "covered_samples": 398
+    },
+    {
+      "n_trees": 150,
+      "oob_error": 0.0728643216080402,
+      "oob_accuracy": 0.9271356783919598,
+      "coverage": 1.0,
+      "covered_samples": 398
+    },
+    {
+      "n_trees": 200,
+      "oob_error": 0.07035175879396985,
+      "oob_accuracy": 0.9296482412060302,
+      "coverage": 1.0,
+      "covered_samples": 398
+    }
+  ],
+  "test_error_vs_trees": [
+    {
+      "n_trees": 1,
+      "test_error": 0.09941520467836257,
+      "test_accuracy": 0.9005847953216375
+    },
+    {
+      "n_trees": 5,
+      "test_error": 0.06432748538011696,
+      "test_accuracy": 0.935672514619883
+    },
+    {
+      "n_trees": 10,
+      "test_error": 0.05263157894736842,
+      "test_accuracy": 0.9473684210526316
+    },
+    {
+      "n_trees": 20,
+      "test_error": 0.05847953216374269,
+      "test_accuracy": 0.9415204678362573
+    },
+    {
+      "n_trees": 50,
+      "test_error": 0.05847953216374269,
+      "test_accuracy": 0.9415204678362573
+    },
+    {
+      "n_trees": 100,
+      "test_error": 0.05847953216374269,
+      "test_accuracy": 0.9415204678362573
+    },
+    {
+      "n_trees": 150,
+      "test_error": 0.05847953216374269,
+      "test_accuracy": 0.9415204678362573
+    },
+    {
+      "n_trees": 200,
+      "test_error": 0.05847953216374269,
+      "test_accuracy": 0.9415204678362573
+    }
+  ],
+  "engine_max_probability_error": 0.0,
+  "engine_label_agreement": 1.0,
+  "engine_probability_parity": true,
+  "engine_label_parity": true,
+  "engine_parity_pass": true,
+  "golden_samples": 20,
+  "n_features": 10,
+  "classes": [
+    0,
+    1
+  ]
+}

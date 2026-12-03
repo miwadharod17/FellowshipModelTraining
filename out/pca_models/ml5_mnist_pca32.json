@@ -1,0 +1,12 @@
+{
+  "name": "ml5_mnist_pca32",
+  "train_mse": 0.017244426533579826,
+  "test_mse": 0.016826771199703217,
+  "train_samples": 55000,
+  "test_samples": 10000,
+  "n_features": 784,
+  "n_components": 32,
+  "standardized": false,
+  "preprocessing": "center_only; pixel_normalization=divide_by_255",
+  "seed": 42
+}

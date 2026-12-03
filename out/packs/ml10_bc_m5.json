@@ -1,0 +1,112 @@
+{
+  "arrays": [
+    {
+      "name": "feature",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 0
+    },
+    {
+      "name": "threshold",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 1638200
+    },
+    {
+      "name": "left",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 3276400
+    },
+    {
+      "name": "right",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 4914600
+    },
+    {
+      "name": "class_distribution",
+      "shape": [
+        200,
+        8191,
+        2
+      ],
+      "offset": 6552800
+    },
+    {
+      "name": "depth",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 9829200
+    },
+    {
+      "name": "effective_alpha",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 11467400
+    },
+    {
+      "name": "sample_count",
+      "shape": [
+        200,
+        8191
+      ],
+      "offset": 13105600
+    },
+    {
+      "name": "tree_node_count",
+      "shape": [
+        200
+      ],
+      "offset": 14743800
+    },
+    {
+      "name": "tree_max_depth",
+      "shape": [
+        200
+      ],
+      "offset": 14744000
+    }
+  ],
+  "meta": {
+    "type": "random_forest",
+    "n_trees": 200,
+    "max_trees": 200,
+    "max_nodes": 8191,
+    "n_classes": 2,
+    "classes": [
+      0,
+      1
+    ],
+    "n_features": 10,
+    "max_depth": 12,
+    "min_samples_leaf": 5,
+    "criterion": "gini",
+    "bootstrap": true,
+    "tree_representation": "E2 Tree engine node arrays",
+    "array_names": [
+      "feature",
+      "threshold",
+      "left",
+      "right",
+      "class_distribution",
+      "depth",
+      "effective_alpha",
+      "sample_count"
+    ],
+    "dataset": "breast_cancer",
+    "seed": 42
+  }
+}

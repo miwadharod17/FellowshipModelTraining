@@ -1,0 +1,12 @@
+{
+  "name": "ml5_wine_scaled",
+  "train_mse": 4.3298925642837327e-13,
+  "test_mse": 4.4059555808460826e-13,
+  "train_samples": 124,
+  "test_samples": 54,
+  "n_features": 13,
+  "n_components": 13,
+  "standardized": true,
+  "preprocessing": "standard_scaler",
+  "seed": 42
+}

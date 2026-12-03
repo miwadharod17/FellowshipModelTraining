@@ -1,0 +1,51 @@
+{
+  "arrays": [
+    {
+      "name": "feature",
+      "shape": [
+        31
+      ],
+      "offset": 0
+    },
+    {
+      "name": "threshold",
+      "shape": [
+        31
+      ],
+      "offset": 31
+    },
+    {
+      "name": "left",
+      "shape": [
+        31
+      ],
+      "offset": 62
+    },
+    {
+      "name": "right",
+      "shape": [
+        31
+      ],
+      "offset": 93
+    },
+    {
+      "name": "value",
+      "shape": [
+        31,
+        2
+      ],
+      "offset": 124
+    },
+    {
+      "name": "node_count",
+      "shape": [
+        1
+      ],
+      "offset": 186
+    }
+  ],
+  "meta": {
+    "type": "engine",
+    "engine": "tree"
+  }
+}
