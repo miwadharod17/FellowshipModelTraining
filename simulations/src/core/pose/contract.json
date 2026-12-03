@@ -1,0 +1,55 @@
+{
+  "version": "ai7-posenet-v1",
+  "checkpoint": {
+    "publisher": "TensorFlow.js Models",
+    "architecture": "PoseNet MobileNetV1",
+    "multiplier": 0.75,
+    "weightsDtype": "float32",
+    "format": "TensorFlow.js GraphModel",
+    "source": "https://storage.googleapis.com/tfjs-models/savedmodel/posenet/mobilenet/float/075/",
+    "assetDirectory": "pose",
+    "graph": "model-stride16.json",
+    "files": [
+      {
+        "name": "model-stride16.json",
+        "sha256": "dd63bf2d3b983e8c80020749f135164beda00a33374c8a7be230b9598f24f798"
+      },
+      {
+        "name": "group1-shard1of2.bin",
+        "sha256": "ce6afc62f89782d43139fab76c641b281a82dee2cd2759aa036c4b28aea16439"
+      },
+      {
+        "name": "group1-shard2of2.bin",
+        "sha256": "2a35b8cfb86eb50928931e03dc30c0972fdd375f148b177ee40676b81a17692d"
+      }
+    ]
+  },
+  "sample": {
+    "name": "astronaut.png",
+    "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/astronaut.png",
+    "credit": "NASA portrait of Eileen Collins, distributed by scikit-image v0.24.0",
+    "license": "Public domain",
+    "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+  },
+  "runtime": { "version": "4.22.0", "backends": ["webgl", "cpu"] },
+  "input": {
+    "name": "sub_2",
+    "graphShape": [1, -1, -1, 3],
+    "shape": [1, 257, 257, 3],
+    "dtype": "float32",
+    "layout": "NHWC",
+    "color": "RGB",
+    "padding": "Zero-pad both sides of the shorter axis by round((longer - shorter) / 2)",
+    "resize": { "method": "bilinear", "alignCorners": false, "halfPixelCenters": false },
+    "normalization": { "divisor": 127.5, "subtract": 1 }
+  },
+  "outputs": {
+    "heatmap": { "name": "MobilenetV1/heatmap_2/BiasAdd", "shape": [1, 17, 17, 17], "dtype": "float32", "layout": "NHWC", "values": "logits, one sigmoid for display" },
+    "offsets": { "name": "MobilenetV1/offset_2/BiasAdd", "shape": [1, 17, 17, 34], "dtype": "float32", "layout": "NHWC", "values": "dy at k, dx at k+17" },
+    "forward": { "name": "MobilenetV1/displacement_fwd_2/BiasAdd", "shape": [1, 17, 17, 32], "dtype": "float32", "layout": "NHWC", "values": "forward multi-person displacements" },
+    "backward": { "name": "MobilenetV1/displacement_bwd_2/BiasAdd", "shape": [1, 17, 17, 32], "dtype": "float32", "layout": "NHWC", "values": "backward multi-person displacements" }
+  },
+  "stride": 16,
+  "defaultThreshold": 0.5,
+  "parity": { "heatmap": 0.0002, "offsets": 0.001, "displacements": 0.002, "sourcePixels": 0.01, "confidence": 0.0001 }
+}
