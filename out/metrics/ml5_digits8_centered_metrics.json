@@ -1,0 +1,33 @@
+{
+  "name": "ml5_digits8_centered",
+  "date": "2026-11-26T17:13:18.742094+00:00",
+  "seed": 42,
+  "dataset": "digits8_centered",
+  "settings": {
+    "n_features": 64,
+    "n_components": 64,
+    "batch_size": 2500,
+    "engine": "engine_projection_b2500.tflite",
+    "tolerance_atol": 0.0001,
+    "tolerance_rtol": 0.0001
+  },
+  "explained_variance": 1199.2095947265625,
+  "explained_variance_ratio": 1.0,
+  "test_reconstruction_mse": 8.868864678598858e-12,
+  "engine_max_projection_error": 8.710139482559498e-06,
+  "engine_max_reconstruction_error": 7.440955982929154e-06,
+  "engine_parity_pass": true,
+  "golden_samples": 20,
+  "training_metadata": {
+    "name": "ml5_digits8_centered",
+    "train_mse": 9.640301577851229e-12,
+    "test_mse": 9.865375877327054e-12,
+    "train_samples": 1257,
+    "test_samples": 540,
+    "n_features": 64,
+    "n_components": 64,
+    "standardized": false,
+    "preprocessing": "center_only",
+    "seed": 42
+  }
+}

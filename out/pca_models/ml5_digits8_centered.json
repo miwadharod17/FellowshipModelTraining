@@ -1,0 +1,12 @@
+{
+  "name": "ml5_digits8_centered",
+  "train_mse": 9.640301577851229e-12,
+  "test_mse": 9.865375877327054e-12,
+  "train_samples": 1257,
+  "test_samples": 540,
+  "n_features": 64,
+  "n_components": 64,
+  "standardized": false,
+  "preprocessing": "center_only",
+  "seed": 42
+}

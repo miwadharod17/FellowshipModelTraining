@@ -1,0 +1,123 @@
+{
+  "arrays": [
+    {
+      "name": "feature",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 0
+    },
+    {
+      "name": "threshold",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 1500
+    },
+    {
+      "name": "left",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 3000
+    },
+    {
+      "name": "right",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 4500
+    },
+    {
+      "name": "class_distribution",
+      "shape": [
+        100,
+        15,
+        2
+      ],
+      "offset": 6000
+    },
+    {
+      "name": "leaf_value",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 9000
+    },
+    {
+      "name": "depth",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 10500
+    },
+    {
+      "name": "sample_count",
+      "shape": [
+        100,
+        15
+      ],
+      "offset": 12000
+    },
+    {
+      "name": "tree_node_count",
+      "shape": [
+        100
+      ],
+      "offset": 13500
+    },
+    {
+      "name": "tree_max_depth",
+      "shape": [
+        100
+      ],
+      "offset": 13600
+    },
+    {
+      "name": "tree_weight",
+      "shape": [
+        100
+      ],
+      "offset": 13700
+    },
+    {
+      "name": "estimator_error",
+      "shape": [
+        100
+      ],
+      "offset": 13800
+    },
+    {
+      "name": "sample_weight_history",
+      "shape": [
+        101,
+        210
+      ],
+      "offset": 13900
+    }
+  ],
+  "meta": {
+    "algorithm": "adaboost",
+    "tree_type": "classification",
+    "n_rounds": 100,
+    "max_nodes": 15,
+    "n_classes": 2,
+    "classes": [
+      0,
+      1
+    ],
+    "n_training_samples": 210,
+    "sample_weight_rows": 101,
+    "n_estimators_requested": 100,
+    "learning_rate": 1.0,
+    "max_depth": 1,
+    "sample_weight_history_includes_final_update": true,
+    "sample_weight_history_description": "Initial uniform weights, weights used before each fitted estimator, and the normalized update after the final estimator."
+  }
+}

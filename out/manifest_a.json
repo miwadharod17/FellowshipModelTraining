@@ -1,0 +1,563 @@
+{
+  "entries": [
+    {
+      "id": "engine_tree_b2500",
+      "type": "engine",
+      "version": 1,
+      "file": "engine_tree_b2500.tflite",
+      "sha256": "583370636a5995a77d0ae113cb4e47ed2afaf898d243f6aa638046aac45d972c",
+      "inputs": [
+        "x",
+        "feature",
+        "threshold",
+        "left",
+        "right",
+        "class_distribution",
+        "depth",
+        "effective_alpha",
+        "node_count",
+        "depth_limit",
+        "alpha_limit"
+      ],
+      "outputs": [
+        "probabilities",
+        "leaf_values"
+      ],
+      "labels": [],
+      "preprocessing": "None"
+    },
+    {
+      "id": "ml1_moons_gini_leaf1",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_gini_leaf1.bin",
+      "sha256": "3e16587e3546989328f7f432dd6006429076e0ea7ea008922147bdafa8fb7cd8",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_gini_leaf5",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_gini_leaf5.bin",
+      "sha256": "448d92c973ea1c5227cd686e27f69e4dfe2bd94b81745b6a367e22ea8fa9752d",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_gini_leaf20",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_gini_leaf20.bin",
+      "sha256": "1fe969c35e419beefc52f601048007f86141af035986dc041f89d84a8b9b1cea",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_entropy_leaf1",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_entropy_leaf1.bin",
+      "sha256": "5ac2baa2968f0cc9bc8c6f2a36380ff7b87ded87aeffb0c094285b830e85131c",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_entropy_leaf5",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_entropy_leaf5.bin",
+      "sha256": "8907a0139b959c1042bbe1eb39998cdf9a19d6743dea34b2212582f8c377776d",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_entropy_leaf20",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_entropy_leaf20.bin",
+      "sha256": "6ce6c80d8476d6c8ba59a7f3eecef503eda0a9457b56fd8c68b5a6d1bbf62bd3",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_gain_ratio_leaf1",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_gain_ratio_leaf1.bin",
+      "sha256": "e79306ac7e8feed6c9b1d6b66e162a221213be8a8bdf2cff84f2ff5af89c3216",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_gain_ratio_leaf5",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_gain_ratio_leaf5.bin",
+      "sha256": "b3bc78520fdbf2d31f596e64fae96b38ff6177fa9f8a32f03d4bb2c7610347f0",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml1_moons_gain_ratio_leaf20",
+      "type": "pack",
+      "version": 1,
+      "file": "ml1_moons_gain_ratio_leaf20.bin",
+      "sha256": "1b7a2dd604e1d9e7ba3b4580212706452cbd405172516fde04de757009a9aebb",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "class_probabilities"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "preprocessing": "Two moons features; float32; padded to 10 engine features",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "engine_projection_b2500",
+      "type": "engine",
+      "version": 1,
+      "file": "engine_projection_b2500.tflite",
+      "sha256": "baee0ae4bb8bc329d68a0e16dcbe86935dc3d64bee5e35f1b3f88036e7fefa1e",
+      "inputs": [
+        "x",
+        "mean",
+        "scale",
+        "components",
+        "component_mask"
+      ],
+      "outputs": [
+        "projection",
+        "reconstruction"
+      ],
+      "labels": [],
+      "preprocessing": "PCA centering and scaling"
+    },
+    {
+      "id": "ml5_wine_scaled",
+      "type": "pack",
+      "version": 1,
+      "file": "ml5_wine_scaled.bin",
+      "sha256": "28dc816062afc8abdcfba2216347019400529c5ff549d355962de1167d5543ea",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "projection",
+        "reconstruction"
+      ],
+      "labels": [],
+      "preprocessing": "PCA centering and scaling",
+      "engine": "engine_projection_b2500.tflite"
+    },
+    {
+      "id": "ml5_wine_unscaled",
+      "type": "pack",
+      "version": 1,
+      "file": "ml5_wine_unscaled.bin",
+      "sha256": "4ea79e36458911c9b05e32ab8c9ac96ddcac6dec015f33b7a898d4b7f07ce8ae",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "projection",
+        "reconstruction"
+      ],
+      "labels": [],
+      "preprocessing": "PCA centering and scaling",
+      "engine": "engine_projection_b2500.tflite"
+    },
+    {
+      "id": "ml5_digits8_centered",
+      "type": "pack",
+      "version": 1,
+      "file": "ml5_digits8_centered.bin",
+      "sha256": "84f60c5944a844fb28cac6179fd7753a1a4d7574abbe15cdb21da8769d212d1d",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "projection",
+        "reconstruction"
+      ],
+      "labels": [],
+      "preprocessing": "PCA centering and scaling",
+      "engine": "engine_projection_b2500.tflite"
+    },
+    {
+      "id": "ml5_mnist_pca32",
+      "type": "pack",
+      "version": 1,
+      "file": "ml5_mnist_pca32.bin",
+      "sha256": "b3eb6b80bfc00472aaf978e494055a7a4be6c923c000ecedb51d7625d31adf27",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "projection",
+        "reconstruction"
+      ],
+      "labels": [],
+      "preprocessing": "PCA centering and scaling",
+      "engine": "engine_projection_b2500.tflite"
+    },
+    {
+      "id": "ml10_bc_m1",
+      "type": "pack",
+      "version": 1,
+      "file": "ml10_bc_m1.bin",
+      "sha256": "7f249a45d8cf3fda5a6594ed48967141ec197d0fe697613d3f2ad4082f1922f0",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml10_bc_m5",
+      "type": "pack",
+      "version": 1,
+      "file": "ml10_bc_m5.bin",
+      "sha256": "dfba7db39515899f9f2c5d41000b410ca12c4c2fe00deb00352fdfb2e2cbb646",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml10_bc_m30",
+      "type": "pack",
+      "version": 1,
+      "file": "ml10_bc_m30.bin",
+      "sha256": "c633526a9c56272ac69240b648c2552b8ac5a43236c5dbdba0a9bc86fcb22b88",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml10_moons_m1",
+      "type": "pack",
+      "version": 1,
+      "file": "ml10_moons_m1.bin",
+      "sha256": "bb4b232b83679c798602281a7b718f18e6da1d2a595d258ba819286325dcc25d",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml10_moons_m2",
+      "type": "pack",
+      "version": 1,
+      "file": "ml10_moons_m2.bin",
+      "sha256": "24999aaa72771fb1df05648b5d48d8856856e08205d7b946b773dc269c0556af",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "engine_tree_b2500.tflite"
+    },
+    {
+      "id": "ml11_gb_eta005_sub10",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_gb_eta005_sub10.bin",
+      "sha256": "df51932b71d5b9260ed11e4cdbe1964ef75e58ab8d37e4db2683ef8cc96f8f8f",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "ml11_gb_eta005_sub05",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_gb_eta005_sub05.bin",
+      "sha256": "23cebcc7da7a2498edec5b98c73496444d51ffd9483c1d070202e103963ca607",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "ml11_gb_eta03_sub10",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_gb_eta03_sub10.bin",
+      "sha256": "23f04c9ba43854c6e26909ca1ef40d22418a121346390a97b92e952055252c6b",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "ml11_gb_eta03_sub05",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_gb_eta03_sub05.bin",
+      "sha256": "3ee25757cb74ea5b7778cb2f2fd725cc544cb17d144c92a8ed3304f793f81701",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "ml11_gb_eta10_sub10",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_gb_eta10_sub10.bin",
+      "sha256": "4c6209241f8dbe1c2d4364c3be078c5e2febf9b7132146751b44b802718666e2",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "ml11_gb_eta10_sub05",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_gb_eta10_sub05.bin",
+      "sha256": "047d9e193ecc2762e53dbb31ed063918e070783e855a4091945b3f4236034e4d",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "probabilities"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "ml11_adaboost_moons",
+      "type": "pack",
+      "version": 1,
+      "file": "ml11_adaboost_moons.bin",
+      "sha256": "82bc30f34317540263599f5c28f717746ae04549a266519d446f280807992b25",
+      "inputs": [
+        "x"
+      ],
+      "outputs": [
+        "predicted_class"
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "preprocessing": "None",
+      "engine": "E2"
+    },
+    {
+      "id": "engine_tree_b1",
+      "type": "engine",
+      "version": 1,
+      "file": "engine_tree_b1.tflite",
+      "sha256": "1328fe2ca9f271a6697e51aff38ebe066af36d36caf5b290a8099798a948662b",
+      "inputs": [
+        "x",
+        "feature",
+        "threshold",
+        "left",
+        "right",
+        "class_distribution",
+        "depth",
+        "effective_alpha",
+        "node_count",
+        "depth_limit",
+        "alpha_limit"
+      ],
+      "outputs": [
+        "probabilities",
+        "leaf_values"
+      ],
+      "labels": [],
+      "preprocessing": "None"
+    },
+    {
+      "id": "engine_projection_b1",
+      "type": "engine",
+      "version": 1,
+      "file": "engine_projection_b1.tflite",
+      "sha256": "3651def49805f58c2825424614822eb898107020ad054ad1fd491f3457d27398",
+      "inputs": [
+        "x",
+        "mean",
+        "scale",
+        "components",
+        "component_mask"
+      ],
+      "outputs": [
+        "projection",
+        "reconstruction"
+      ],
+      "labels": [],
+      "preprocessing": "PCA centering and scaling"
+    }
+  ]
+}

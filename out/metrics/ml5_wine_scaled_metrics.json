@@ -1,0 +1,33 @@
+{
+  "name": "ml5_wine_scaled",
+  "date": "2026-11-26T17:13:17.240108+00:00",
+  "seed": 42,
+  "dataset": "wine_scaled",
+  "settings": {
+    "n_features": 13,
+    "n_components": 13,
+    "batch_size": 2500,
+    "engine": "engine_projection_b2500.tflite",
+    "tolerance_atol": 0.0001,
+    "tolerance_rtol": 0.0001
+  },
+  "explained_variance": 13.10568904876709,
+  "explained_variance_ratio": 1.0,
+  "test_reconstruction_mse": 8.102316563417231e-09,
+  "engine_max_projection_error": 4.18488769415859e-07,
+  "engine_max_reconstruction_error": 0.00012139543241573847,
+  "engine_parity_pass": true,
+  "golden_samples": 20,
+  "training_metadata": {
+    "name": "ml5_wine_scaled",
+    "train_mse": 4.3298925642837327e-13,
+    "test_mse": 4.4059555808460826e-13,
+    "train_samples": 124,
+    "test_samples": 54,
+    "n_features": 13,
+    "n_components": 13,
+    "standardized": true,
+    "preprocessing": "standard_scaler",
+    "seed": 42
+  }
+}

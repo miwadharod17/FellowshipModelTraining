@@ -1,0 +1,76 @@
+{
+  "arrays": [
+    {
+      "name": "feature",
+      "shape": [
+        8191
+      ],
+      "offset": 0
+    },
+    {
+      "name": "threshold",
+      "shape": [
+        8191
+      ],
+      "offset": 8191
+    },
+    {
+      "name": "left",
+      "shape": [
+        8191
+      ],
+      "offset": 16382
+    },
+    {
+      "name": "right",
+      "shape": [
+        8191
+      ],
+      "offset": 24573
+    },
+    {
+      "name": "class_distribution",
+      "shape": [
+        8191,
+        2
+      ],
+      "offset": 32764
+    },
+    {
+      "name": "depth",
+      "shape": [
+        8191
+      ],
+      "offset": 49146
+    },
+    {
+      "name": "effective_alpha",
+      "shape": [
+        8191
+      ],
+      "offset": 57337
+    },
+    {
+      "name": "sample_count",
+      "shape": [
+        8191
+      ],
+      "offset": 65528
+    }
+  ],
+  "meta": {
+    "node_count": 25,
+    "max_nodes": 8191,
+    "n_classes": 2,
+    "classes": [
+      0,
+      1
+    ],
+    "max_depth": 7,
+    "criterion": "entropy",
+    "pruning_method": "weakest_link",
+    "dataset": "moons",
+    "seed": 42,
+    "min_samples_leaf": 5
+  }
+}

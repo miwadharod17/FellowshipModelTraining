@@ -1,0 +1,59 @@
+{
+  "arrays": [
+    {
+      "name": "mean",
+      "shape": [
+        784
+      ],
+      "offset": 0
+    },
+    {
+      "name": "scale",
+      "shape": [
+        784
+      ],
+      "offset": 784
+    },
+    {
+      "name": "components",
+      "shape": [
+        784,
+        784
+      ],
+      "offset": 1568
+    },
+    {
+      "name": "component_mask",
+      "shape": [
+        784
+      ],
+      "offset": 616224
+    },
+    {
+      "name": "explained_variance",
+      "shape": [
+        784
+      ],
+      "offset": 617008
+    },
+    {
+      "name": "explained_variance_ratio",
+      "shape": [
+        784
+      ],
+      "offset": 617792
+    }
+  ],
+  "meta": {
+    "name": "ml5_digits8_centered",
+    "dataset": "digits8_centered",
+    "n_features": 64,
+    "n_components": 64,
+    "max_features": 784,
+    "max_components": 784,
+    "preprocessing": "Center only",
+    "component_order": "Descending explained variance",
+    "sign_convention": "Largest absolute loading is positive",
+    "engine": "engine_projection_b2500.tflite"
+  }
+}
