@@ -1,0 +1,39 @@
+
+.ocr-error {
+  color: #f06c82;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.ocr-word-confidence {
+  margin-top: 18px;
+}
+
+.ocr-word-confidence > strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ocr-word-confidence .char-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ocr-word-confidence .char-chip {
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ocr-word-confidence .char-chip span {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.ocr-output-box button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
